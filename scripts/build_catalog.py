@@ -3,6 +3,7 @@
 
 Outputs:
   site/catalog.json               read by the catalog web page
+  site/catalog.js                 same data as a script, so the page also opens from file://
   .claude-plugin/marketplace.json Claude Code plugin marketplace
   README.md                       table between the CATALOG markers
 
@@ -174,8 +175,10 @@ def main() -> int:
         return 1
 
     catalog = {"repo": REPO, "categories": categories, "skills": skills}
+    catalog_json = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
     outputs = {
-        ROOT / "site" / "catalog.json": json.dumps(catalog, ensure_ascii=False, indent=2) + "\n",
+        ROOT / "site" / "catalog.json": catalog_json,
+        ROOT / "site" / "catalog.js": "window.SKILL_CATALOG = " + catalog_json.rstrip("\n") + ";\n",
         ROOT / ".claude-plugin" / "marketplace.json":
             json.dumps(build_marketplace(skills, categories), ensure_ascii=False, indent=2) + "\n",
     }

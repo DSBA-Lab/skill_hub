@@ -29,6 +29,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pyyaml && python scripts/build_catalog.py
+      - name: Add build version to asset URLs
+        run: sed -i "s/__BUILD__/$(git rev-parse --short HEAD)/g" site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

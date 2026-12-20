@@ -48,7 +48,7 @@ pip install pyyaml
 python scripts/build_catalog.py
 ```
 
-이 스크립트는 모든 스킬의 형식을 검사합니다. 그다음 README 표, `site/catalog.json`, `.claude-plugin/marketplace.json`을 다시 만듭니다. PR을 올리면 GitHub Actions가 같은 검사를 다시 실행합니다.
+이 스크립트는 모든 스킬의 형식을 검사합니다. 그다음 README 표, `site/catalog.json`, `site/catalog.js`, `.claude-plugin/marketplace.json`을 다시 만듭니다. PR을 올리면 GitHub Actions가 같은 검사를 다시 실행합니다.
 
 ## 5. PR 올리기
 

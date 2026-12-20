@@ -525,8 +525,14 @@
   }
 
   setupChrome();
-  fetch("catalog.json")
-    .then(function (r) { return r.json(); })
-    .then(function (data) { state.data = data; route(); })
-    .catch(function () { app.replaceChildren(h("div", { class: "card empty", style: "margin-top:24px" }, [h("h3", { text: "스킬 목록을 불러오지 못했습니다" }), h("p", { class: "muted", text: "잠시 뒤 새로고침해 주세요." })])); });
+  function start(data) { state.data = data; route(); }
+  if (window.SKILL_CATALOG) {
+    start(window.SKILL_CATALOG);
+  } else {
+    var buildMatch = /[?&]v=([^&]+)/.exec((document.getElementById("app-script") || {}).src || "");
+    fetch("catalog.json" + (buildMatch ? "?v=" + buildMatch[1] : ""), { cache: "no-cache" })
+      .then(function (r) { return r.json(); })
+      .then(start)
+      .catch(function () { app.replaceChildren(h("div", { class: "card empty", style: "margin-top:24px" }, [h("h3", { text: "스킬 목록을 불러오지 못했습니다" }), h("p", { class: "muted", text: "잠시 뒤 새로고침해 주세요." })])); });
+  }
 })();
