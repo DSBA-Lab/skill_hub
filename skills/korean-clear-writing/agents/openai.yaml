@@ -1,0 +1,4 @@
+interface:
+  display_name: "명료한 한국어 글쓰기"
+  short_description: "ASD-STE100의 명료성 원칙을 적용한 한국어 설명과 문장 다듬기"
+  default_prompt: "$korean-clear-writing을 사용해 이 내용을 짧고 명료한 한국어로 작성해줘."

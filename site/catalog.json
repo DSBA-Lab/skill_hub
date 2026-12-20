@@ -1,0 +1,140 @@
+{
+  "repo": "DSBA-Lab/skill_hub",
+  "categories": [
+    {
+      "id": "research",
+      "name": "연구 조사",
+      "description": "논문 검색, 문헌 정리, 원고 리뷰"
+    },
+    {
+      "id": "experiment",
+      "name": "실험",
+      "description": "실험 설계, 실행, 평가"
+    },
+    {
+      "id": "writing",
+      "name": "글쓰기",
+      "description": "논문 원고, 보고서, 한국어 문장"
+    },
+    {
+      "id": "presentation",
+      "name": "발표와 그림",
+      "description": "발표자료, 논문 Figure"
+    },
+    {
+      "id": "dev",
+      "name": "개발",
+      "description": "코드 작성, 리뷰, 서버와 도구"
+    },
+    {
+      "id": "lab-ops",
+      "name": "연구실 운영",
+      "description": "세미나, 행정, 연구실 규칙"
+    }
+  ],
+  "skills": [
+    {
+      "name": "ai-journal-reviewer",
+      "description": "Review a supplied AI manuscript for peer-review feedback, evidence quality, or submission integrity.",
+      "category": "research",
+      "status": "experimental",
+      "owner": "crimama",
+      "version": "0.1.0",
+      "compatibility": "",
+      "path": "skills/ai-journal-reviewer",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/review-checklist.md",
+        "scripts/screen_pdf_integrity.py"
+      ]
+    },
+    {
+      "name": "dsba-slide-deck",
+      "description": "연구·과제 발표자료(PPT)를 DSBA 템플릿 디자인 언어와 \"결론이 먼저 보이는\" 문장 규칙으로 만들거나 고칠 때 사용. 프로젝트·주제와 무관하게 적용 — 진행 보고, 월간/외부 회의, 교수님 보고, 실험 결과 보고, 여러 발표자 자료 통합, 슬라이드 축약·재구성·appendix 이동, 리드·bullet 다듬기, 디자인 통일, 쪽번호·참조 갱신, PDF 변환. \"발표자료\", \"슬라이드\", \"PPT\", \"통합본\", \"보고 자료\", \"디자인 통일\" 요청에 적용.",
+      "category": "presentation",
+      "status": "curated",
+      "owner": "crimama",
+      "version": "0.1.0",
+      "compatibility": "",
+      "path": "skills/dsba-slide-deck",
+      "files": [
+        "SKILL.md",
+        "assets/dsba_logo.png",
+        "assets/template.pptx",
+        "reference/design_spec.md",
+        "reference/figures.md",
+        "reference/profiles/etri_monthly.md",
+        "reference/workflow.md",
+        "reference/writing_guide.md",
+        "render/99-nanum-alias.conf",
+        "render/Dockerfile",
+        "render/contact_sheet.py",
+        "render/render.sh",
+        "scripts/check_deck.py",
+        "scripts/deck_ops.py",
+        "scripts/deck_style.py",
+        "scripts/figure_style.py",
+        "scripts/normalize.py"
+      ]
+    },
+    {
+      "name": "fmad-experiment-protocol",
+      "description": "Implement or evaluate an FMAD method with a controlled, reproducible comparison.",
+      "category": "experiment",
+      "status": "experimental",
+      "owner": "crimama",
+      "version": "0.1.0",
+      "compatibility": "",
+      "path": "skills/fmad-experiment-protocol",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/final-evaluation.md"
+      ]
+    },
+    {
+      "name": "korean-clear-writing",
+      "description": "한국어 설명, 답변, 보고서 또는 기존 문장을 ASD-STE100의 명료성 원칙에 따라 작성하거나 다듬는다. 쉽고 직관적인 한국어, 짧고 분명한 문장, 일관된 용어를 요청할 때 사용한다. 정비 매뉴얼 형식이나 공식 STE 준수 검증을 요구하는 스킬은 아니다.",
+      "category": "writing",
+      "status": "curated",
+      "owner": "crimama",
+      "version": "0.1.0",
+      "compatibility": "",
+      "path": "skills/korean-clear-writing",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ]
+    },
+    {
+      "name": "paper-main-figure",
+      "description": "논문의 방법론을 읽고 핵심 기여와 데이터 흐름을 설명하는 메인 Figure의 이미지 생성 프롬프트를 작성한다. Method 절, 방법 요약 또는 파일 경로와 함께 호출하며, 레퍼런스 스타일과 나중에 넣을 정확한 수식, 수치, 실험 자산을 반영한다.",
+      "category": "presentation",
+      "status": "experimental",
+      "owner": "crimama",
+      "version": "0.1.0",
+      "compatibility": "",
+      "path": "skills/paper-main-figure",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/prompt-example.md"
+      ]
+    },
+    {
+      "name": "project-paper-research",
+      "description": "Find and synthesize academic papers for a project's research question or method decision.",
+      "category": "research",
+      "status": "experimental",
+      "owner": "crimama",
+      "version": "0.1.0",
+      "compatibility": "",
+      "path": "skills/project-paper-research",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "FMAD Experiment Protocol"
+  short_description: "Bounded FMAD method and metric evaluation"
+  default_prompt: "Use $fmad-experiment-protocol to test this FMAD method with matched development metrics and, when justified, final validation."

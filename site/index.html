@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSBA Skill Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>DSBA Skill Hub</h1>
+    <p>DSBA 연구실에서 함께 쓰는 에이전트 스킬 모음</p>
+    <input id="search" type="search" placeholder="스킬 이름이나 설명으로 검색" autocomplete="off">
+    <nav id="categories" aria-label="카테고리"></nav>
+    <label class="toggle"><input id="curated-only" type="checkbox"> 검토 완료(curated)만 보기</label>
+  </header>
+  <main>
+    <p id="count"></p>
+    <section id="cards"></section>
+  </main>
+  <footer>
+    <a href="https://github.com/DSBA-Lab/skill_hub">GitHub 저장소</a>
+    · 스킬 추가 방법은 <a href="https://github.com/DSBA-Lab/skill_hub/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

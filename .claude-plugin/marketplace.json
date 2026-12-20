@@ -1,0 +1,50 @@
+{
+  "name": "dsba-skill-hub",
+  "owner": {
+    "name": "DSBA Lab"
+  },
+  "metadata": {
+    "description": "DSBA 연구실 공용 에이전트 스킬",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "dsba-research",
+      "description": "연구 조사: 논문 검색, 문헌 정리, 원고 리뷰",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ai-journal-reviewer",
+        "./skills/project-paper-research"
+      ]
+    },
+    {
+      "name": "dsba-experiment",
+      "description": "실험: 실험 설계, 실행, 평가",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/fmad-experiment-protocol"
+      ]
+    },
+    {
+      "name": "dsba-writing",
+      "description": "글쓰기: 논문 원고, 보고서, 한국어 문장",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/korean-clear-writing"
+      ]
+    },
+    {
+      "name": "dsba-presentation",
+      "description": "발표와 그림: 발표자료, 논문 Figure",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/dsba-slide-deck",
+        "./skills/paper-main-figure"
+      ]
+    }
+  ]
+}

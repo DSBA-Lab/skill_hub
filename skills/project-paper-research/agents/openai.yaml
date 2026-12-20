@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Paper Research"
+  short_description: "Published-paper research for projects"
+  default_prompt: "Use $project-paper-research to investigate published papers relevant to this project."

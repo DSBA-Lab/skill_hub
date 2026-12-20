@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Main Figure"
+  short_description: "Write image prompts for paper method figures"
+  default_prompt: "Use $paper-main-figure to turn the supplied methodology into a concise image generation prompt for a paper figure, with exact equations, values, and measured results reserved for final editing."

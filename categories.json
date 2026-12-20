@@ -1,0 +1,8 @@
+[
+  {"id": "research", "name": "연구 조사", "description": "논문 검색, 문헌 정리, 원고 리뷰"},
+  {"id": "experiment", "name": "실험", "description": "실험 설계, 실행, 평가"},
+  {"id": "writing", "name": "글쓰기", "description": "논문 원고, 보고서, 한국어 문장"},
+  {"id": "presentation", "name": "발표와 그림", "description": "발표자료, 논문 Figure"},
+  {"id": "dev", "name": "개발", "description": "코드 작성, 리뷰, 서버와 도구"},
+  {"id": "lab-ops", "name": "연구실 운영", "description": "세미나, 행정, 연구실 규칙"}
+]
