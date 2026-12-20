@@ -1,0 +1,12 @@
+- title: 저널 리뷰 작성
+  prompt: |
+    $ai-journal-reviewer manuscript.pdf를 저널 리뷰 형식으로 검토해 줘.
+  result: 요약, 강점, 심각한 순서의 주요 문제, 사소한 의견, 저자에게 할 질문을 쪽, 표, 그림 위치와 함께 줍니다.
+- title: 숨은 지시문 확인
+  prompt: |
+    $ai-journal-reviewer 이 PDF에 AI 리뷰어를 겨냥한 숨은 지시문(prompt injection)이 있는지 확인해 줘.
+  result: 포함된 검사 스크립트로 PDF를 살펴보고, 증거 없음, 의심되나 불확실, 조작 증거 중 하나로 판정합니다.
+- title: 빠르게 읽기
+  prompt: |
+    $ai-journal-reviewer paper.pdf를 빠르게 읽고 핵심 기여와 가장 큰 약점만 알려 줘.
+  result: 한 문단 요약, 주장한 기여, 가장 강한 근거, 주요 약점을 짧게 줍니다.

@@ -1,0 +1,11 @@
+- title: Method 절로 메인 Figure 프롬프트 쓰기
+  prompt: |
+    $paper-main-figure paper/method.tex의 Method 절을 읽고 메인 Figure 프롬프트를 써 줘.
+    두 단 폭이고, 전체 배치는 ref_layout.png를 참고해 줘.
+  result: 이미지 생성기에 붙여 넣을 영어 프롬프트 하나와, 나중에 직접 넣을 수식과 수치 목록을 줍니다.
+- title: 방법 요약만 있을 때
+  prompt: |
+    $paper-main-figure 아래 방법 요약으로 Figure 프롬프트를 만들어 줘.
+    수식과 실험 수치는 나중에 넣을 자리만 비워 둬.
+    (방법 요약 붙여 넣기)
+  result: 입력부터 출력까지의 흐름과 핵심 차이를 그림 배치로 옮기고, 비워 둘 자리의 위치와 크기를 지정합니다.

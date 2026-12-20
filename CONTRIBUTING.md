@@ -28,7 +28,20 @@ SKILL.md 맨 앞의 frontmatter에는 다음 값이 필요합니다.
 
 스킬 파일에 개인 절대 경로, API 키, 비공개 데이터를 넣지 않습니다.
 
-## 3. 카탈로그 갱신하기
+## 3. 사용 예시 적기
+
+스킬 폴더의 `examples.yaml`에 실제로 입력하는 요청 문장을 2~3개 적습니다. 카탈로그 페이지는 이 예시를 카드 안에 보여 주고, 사람들은 문장을 복사해 바로 써 볼 수 있습니다.
+
+```yaml
+- title: 대표 사용 상황
+  prompt: |
+    $my-skill-name 실제로 입력하는 요청 문장
+  result: 스킬이 돌려주는 결과 한 문장 (선택)
+```
+
+예시는 선택 사항입니다. 하지만 예시가 있어야 다른 사람이 스킬을 언제 쓰는지 쉽게 이해합니다.
+
+## 4. 카탈로그 갱신하기
 
 ```bash
 pip install pyyaml
@@ -37,7 +50,7 @@ python scripts/build_catalog.py
 
 이 스크립트는 모든 스킬의 형식을 검사합니다. 그다음 README 표, `site/catalog.json`, `.claude-plugin/marketplace.json`을 다시 만듭니다. PR을 올리면 GitHub Actions가 같은 검사를 다시 실행합니다.
 
-## 4. PR 올리기
+## 5. PR 올리기
 
 브랜치를 만들어 PR을 올립니다. 리뷰어 한 명 이상이 승인하면 main에 합칩니다.
 

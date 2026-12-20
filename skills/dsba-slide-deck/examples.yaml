@@ -1,0 +1,15 @@
+- title: 실험 결과로 보고 자료 만들기
+  prompt: |
+    $dsba-slide-deck results.md에 정리한 이번 주 실험 결과로 교수님 보고용 발표자료 5장을 만들어 줘.
+    장마다 결론 문장이 먼저 보이게 해 줘.
+  result: DSBA 템플릿으로 새 PPTX를 만들고, 렌더한 화면으로 글자 넘침과 배치를 확인합니다.
+- title: 여러 발표자 자료 통합
+  prompt: |
+    $dsba-slide-deck a.pptx, b.pptx, c.pptx를 하나로 합쳐 줘.
+    디자인, 글꼴, 쪽번호를 DSBA 템플릿에 맞춰 통일해 줘.
+  result: 슬라이드를 한 파일로 모으고 글꼴, 표 스타일, 쪽번호, 쪽 참조를 맞춥니다. 이전 파일은 Backup 폴더로 옮깁니다.
+- title: 수정 없이 검토만 받기
+  prompt: |
+    $dsba-slide-deck report_v3.pptx를 검토만 해 줘. 파일은 고치지 말고,
+    서브타이틀이 결론 문장인지와 근거 없는 숫자가 있는지 봐 줘.
+  result: 장별 문제와 고칠 문구만 제안합니다. 파일은 바꾸지 않습니다.

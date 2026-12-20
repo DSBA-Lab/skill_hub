@@ -23,5 +23,13 @@ header > p { margin: 0 0 20px; color: var(--muted); }
 .install { display: flex; gap: 6px; align-items: center; background: #f1f3f6; border-radius: 6px; padding: 6px 8px; }
 .install code { flex: 1; font-size: 12.5px; word-break: break-all; }
 .copy { border: 0; background: var(--accent); color: #fff; border-radius: 5px; padding: 4px 10px; cursor: pointer; font-size: 12px; }
+.examples { border-top: 1px solid var(--line); padding-top: 8px; font-size: 13px; }
+.examples summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.example { margin-top: 10px; }
+.example-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.example pre { margin: 6px 0 4px; padding: 8px 10px; background: #f1f3f6; border-radius: 6px; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; line-height: 1.5; }
+.example-result { margin: 0; color: var(--muted); line-height: 1.5; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.hint code { background: #eceff3; padding: 1px 5px; border-radius: 4px; }
 footer { padding-bottom: 40px; font-size: 14px; color: var(--muted); }
 footer a { color: var(--accent); }

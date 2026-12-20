@@ -11,5 +11,6 @@
 ## 확인한 내용
 
 - [ ] `python scripts/build_catalog.py` 를 실행해 카탈로그를 갱신했습니다
+- [ ] `examples.yaml`에 사용 예시를 적었습니다
 - [ ] 개인 경로, 토큰, 비공개 데이터가 스킬 파일에 없습니다
 - [ ] Codex 또는 Claude Code에서 직접 호출해 동작을 확인했습니다

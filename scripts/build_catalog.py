@@ -34,6 +34,30 @@ def load_categories() -> list[dict]:
     return json.loads((ROOT / "categories.json").read_text(encoding="utf-8"))
 
 
+def read_examples(skill_dir: Path, where: str) -> tuple[list[dict], list[str]]:
+    """Read optional examples.yaml: a list of {title, prompt, result?}."""
+    path = skill_dir / "examples.yaml"
+    if not path.is_file():
+        return [], []
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as exc:
+        return [], [f"{where}/examples.yaml: YAML 오류: {exc}"]
+    if not isinstance(data, list):
+        return [], [f"{where}/examples.yaml: 예시 목록(- title: ...)이어야 합니다"]
+    examples, errors = [], []
+    for i, item in enumerate(data, 1):
+        if not isinstance(item, dict) or not item.get("title") or not item.get("prompt"):
+            errors.append(f"{where}/examples.yaml: {i}번째 예시에 title과 prompt가 필요합니다")
+            continue
+        examples.append({
+            "title": str(item["title"]).strip(),
+            "prompt": str(item["prompt"]).strip(),
+            "result": str(item.get("result", "")).strip(),
+        })
+    return examples, errors
+
+
 def read_skill(skill_dir: Path, category_ids: set[str]) -> tuple[dict | None, list[str]]:
     errors: list[str] = []
     where = skill_dir.relative_to(ROOT).as_posix()
@@ -74,6 +98,8 @@ def read_skill(skill_dir: Path, category_ids: set[str]) -> tuple[dict | None, li
         for p in skill_dir.rglob("*")
         if p.is_file() and "__pycache__" not in p.parts
     )
+    examples, example_errors = read_examples(skill_dir, where)
+    errors += example_errors
     entry = {
         "name": name,
         "description": description,
@@ -84,6 +110,7 @@ def read_skill(skill_dir: Path, category_ids: set[str]) -> tuple[dict | None, li
         "compatibility": fm.get("compatibility", ""),
         "path": where,
         "files": files,
+        "examples": examples,
     }
     return entry, errors
 
@@ -114,12 +141,13 @@ def build_readme_table(skills: list[dict], categories: list[dict]) -> str:
         members = [s for s in skills if s["category"] == cat["id"]]
         if not members:
             continue
-        lines += [f"### {cat['name']} ({cat['id']})", "", "| 스킬 | 설명 | 상태 | 담당 |", "|---|---|---|---|"]
+        lines += [f"### {cat['name']} ({cat['id']})", "", "| 스킬 | 설명 | 예시 | 상태 | 담당 |", "|---|---|---|---|---|"]
         for s in members:
             desc = s["description"].replace("|", "\\|").replace("\n", " ")
             if len(desc) > 140:
                 desc = desc[:137] + "..."
-            lines.append(f"| [{s['name']}]({s['path']}/SKILL.md) | {desc} | {s['status']} | @{s['owner']} |")
+            ex = f"[{len(s['examples'])}개]({s['path']}/examples.yaml)" if s["examples"] else "-"
+            lines.append(f"| [{s['name']}]({s['path']}/SKILL.md) | {desc} | {ex} | {s['status']} | @{s['owner']} |")
         lines.append("")
     lines.append(README_END)
     return "\n".join(lines)
