@@ -18,132 +18,40 @@
       document.documentElement.classList.toggle("dark", dark);
     })();
   </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 </head>
 <body>
   <div class="topbar-wrap">
     <header class="topbar">
-      <a class="brand" href="#overview" aria-label="DSBA Lab">
+      <a class="brand" href="#/" aria-label="DSBA Skill Hub 홈">
         <img src="logo.png" alt="" width="32" height="32">
         <b>DSBA Lab</b>
         <span class="brand-sub">Skill Hub</span>
       </a>
-      <nav class="nav" aria-label="섹션">
-        <a href="#overview" data-section="overview">개요</a>
-        <a href="#skills" data-section="skills">스킬</a>
-        <a href="#contribute" data-section="contribute">기여 방법</a>
+      <nav class="nav" aria-label="메뉴">
+        <a href="#/" data-route="home">둘러보기</a>
+        <a href="#/contribute" data-route="contribute">스킬 올리기</a>
       </nav>
+      <label class="search top-search" id="top-search-wrap">
+        <span data-icon="search"></span>
+        <input id="top-search" type="search" placeholder="스킬 검색" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
       <div class="topbar-actions">
-        <a class="icon-btn" id="repo-link" href="https://github.com/DSBA-Lab/skill_hub" title="GitHub 저장소" aria-label="GitHub 저장소"></a>
+        <a class="icon-btn" id="repo-link" href="https://github.com/DSBA-Lab/skill_hub" title="GitHub 저장소" aria-label="GitHub 저장소" data-icon="github"></a>
         <button class="icon-btn" id="theme-toggle" type="button" title="화면 테마 바꾸기" aria-label="화면 테마 바꾸기"></button>
       </div>
     </header>
   </div>
 
-  <main class="page">
-    <section id="overview" class="section">
-      <div class="page-head">
-        <div>
-          <h1>Skill Hub</h1>
-          <p>연구실에서 함께 쓰는 Codex · Claude Code 스킬을 찾고 설치합니다.</p>
-        </div>
-      </div>
-      <div class="stats" id="stats"></div>
-      <div class="overview-grid">
-        <section class="card">
-          <header class="widget-head">
-            <span class="tile" data-icon="layers"></span>
-            <h3>카테고리</h3>
-            <span class="widget-meta">누르면 스킬 목록을 걸러 봅니다</span>
-          </header>
-          <ul class="category-list" id="category-list"></ul>
-        </section>
-        <section class="card">
-          <header class="widget-head">
-            <span class="tile" data-icon="terminal"></span>
-            <h3>설치</h3>
-          </header>
-          <p class="muted small">저장소를 받은 뒤 쓰고 싶은 스킬을 연결합니다. 기본 위치는 <code>~/.codex/skills</code>이고, Claude Code는 <code>--agent claude</code>를 붙입니다.</p>
-          <div class="code" data-copy>git clone https://github.com/DSBA-Lab/skill_hub.git
-cd skill_hub
-scripts/install.sh korean-clear-writing</div>
-          <p class="muted small">링크로 설치하므로 <code>git pull</code>만 하면 스킬도 최신으로 바뀝니다.</p>
-        </section>
-      </div>
-    </section>
-
-    <section id="skills" class="section">
-      <section class="card table-card">
-        <div class="table-toolbar">
-          <div class="toolbar-title">
-            <h3>스킬</h3>
-            <small id="skill-count" class="muted"></small>
-          </div>
-          <label class="search">
-            <span data-icon="search"></span>
-            <input id="search" type="search" placeholder="이름, 설명, 예시 검색" autocomplete="off">
-          </label>
-          <div class="segmented" id="status-filter" role="group" aria-label="상태">
-            <button type="button" data-status="all">전체</button>
-            <button type="button" data-status="curated">검토 완료</button>
-            <button type="button" data-status="experimental">실험 중</button>
-          </div>
-        </div>
-        <div class="pills" id="category-filter" role="group" aria-label="카테고리"></div>
-        <div class="table" role="table" aria-label="스킬 목록">
-          <div class="tr th" role="row">
-            <span role="columnheader">이름</span>
-            <span role="columnheader">카테고리</span>
-            <span role="columnheader">상태</span>
-            <span role="columnheader" class="num">예시</span>
-            <span role="columnheader">담당</span>
-          </div>
-          <div id="skill-rows"></div>
-        </div>
-        <p class="empty muted" id="empty" hidden>조건에 맞는 스킬이 없습니다.</p>
-      </section>
-    </section>
-
-    <section id="contribute" class="section">
-      <section class="card">
-        <header class="widget-head">
-          <span class="tile" data-icon="git"></span>
-          <h3>스킬 추가하기</h3>
-          <a class="widget-meta link" href="https://github.com/DSBA-Lab/skill_hub/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
-        </header>
-        <ol class="steps">
-          <li>
-            <b>템플릿 복사</b>
-            <p class="muted small">폴더 이름이 곧 스킬 이름입니다. 소문자, 숫자, 하이픈만 씁니다.</p>
-            <div class="code" data-copy>cp -R templates/skill-template skills/my-skill</div>
-          </li>
-          <li>
-            <b>SKILL.md와 examples.yaml 작성</b>
-            <p class="muted small"><code>metadata</code>에 카테고리, 담당자, 상태를 적고 실제로 입력하는 요청 문장을 예시로 2~3개 남깁니다.</p>
-          </li>
-          <li>
-            <b>검사 후 PR</b>
-            <p class="muted small">새 스킬은 실험 중 상태로 올리고, 다른 사람이 써 본 뒤 검토 완료로 바꿉니다.</p>
-            <div class="code" data-copy>python scripts/build_catalog.py</div>
-          </li>
-        </ol>
-      </section>
-    </section>
+  <main class="page" id="app">
+    <div class="loading muted">스킬 목록을 불러오는 중…</div>
   </main>
 
-  <footer class="page footer muted small">DSBA Lab · <a href="https://github.com/DSBA-Lab/skill_hub">DSBA-Lab/skill_hub</a></footer>
-
-  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <header class="drawer-head">
-      <div class="drawer-title">
-        <h2 id="drawer-title"></h2>
-        <p class="muted small" id="drawer-sub"></p>
-      </div>
-      <button class="icon-btn" id="drawer-close" type="button" aria-label="닫기" data-icon="x"></button>
-    </header>
-    <div class="tabs" id="drawer-tabs" role="tablist"></div>
-    <div class="drawer-body" id="drawer-body"></div>
-  </aside>
+  <footer class="page footer small muted">
+    DSBA Lab · <a href="https://github.com/DSBA-Lab/skill_hub">DSBA-Lab/skill_hub</a>
+  </footer>
 
   <script src="app.js"></script>
 </body>
